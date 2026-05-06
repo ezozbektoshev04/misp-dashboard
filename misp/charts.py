@@ -247,25 +247,43 @@ def historical_chart(
     forecast_mean,
     forecast_lo,
     forecast_hi,
-    anomaly_x,
-    anomaly_y,
+    anom_high_x,
+    anom_high_y,
+    anom_low_x,
+    anom_low_y,
     y_axis_title: str = "",
+    display_mode: str = "full",
 ) -> go.Figure:
-    """View 4 main chart: raw + HP-filter trend + 6-month forecast + anomaly markers."""
+    """View 4 main chart with display-mode toggle.
+
+    `display_mode`:
+      * `full`      — raw + HP-filter trend + 6-month forecast + anomalies (default)
+      * `fact`      — raw data only (no trend, no forecast, no anomalies)
+      * `anomalies` — raw data + anomaly markers (no trend, no forecast)
+
+    Anomalies are split into **high** (red) and **low** (purple) markers,
+    matching the View 4 mockup legend.
+    """
     months = pd.to_datetime(list(months))
     last = months[-1]
     fc_periods = len(forecast_mean)
     fc_months = pd.date_range(last + pd.DateOffset(months=1), periods=fc_periods, freq="MS")
     fig = go.Figure()
-    # Forecast confidence band
-    fig.add_trace(go.Scatter(
-        x=list(fc_months) + list(fc_months[::-1]),
-        y=list(forecast_hi) + list(forecast_lo[::-1]),
-        fill="toself", fillcolor="rgba(124,58,237,0.13)",
-        line=dict(color="rgba(0,0,0,0)"),
-        name="Прогноз ишонч интервали", hoverinfo="skip", showlegend=True,
-    ))
-    # Raw data
+
+    show_forecast = display_mode == "full"
+    show_trend = display_mode == "full"
+    show_anomalies = display_mode in ("full", "anomalies")
+
+    # Forecast confidence band — full mode only
+    if show_forecast:
+        fig.add_trace(go.Scatter(
+            x=list(fc_months) + list(fc_months[::-1]),
+            y=list(forecast_hi) + list(forecast_lo[::-1]),
+            fill="toself", fillcolor="rgba(124,58,237,0.13)",
+            line=dict(color="rgba(0,0,0,0)"),
+            name="Ишонч интервали", hoverinfo="skip", showlegend=True,
+        ))
+    # Raw data — always
     fig.add_trace(go.Scatter(
         x=months, y=list(values), mode="lines+markers",
         name="Хом маълумот",
@@ -273,28 +291,39 @@ def historical_chart(
         marker=dict(size=4, color="#028090"),
         hovertemplate="%{x|%b %Y}<br>" + (y_axis_title or "Қиймат") + ": %{y:.2f}<extra></extra>",
     ))
-    # HP filter trend
-    fig.add_trace(go.Scatter(
-        x=months, y=list(trend), mode="lines",
-        name="HP filter тренди",
-        line=dict(color="#1B3A6B", width=2.6),
-        hovertemplate="%{x|%b %Y}<br>Тренд: %{y:.2f}<extra></extra>",
-    ))
-    # Forecast (dashed purple line + marker)
-    fig.add_trace(go.Scatter(
-        x=fc_months, y=list(forecast_mean), mode="lines+markers",
-        name="Прогноз (6 ой)",
-        line=dict(color="#7C3AED", width=2.5, dash="dash"),
-        marker=dict(size=6, color="#7C3AED"),
-        hovertemplate="%{x|%b %Y}<br>Прогноз: %{y:.2f}<extra></extra>",
-    ))
-    if anomaly_x:
+    # HP filter trend — full mode only
+    if show_trend:
         fig.add_trace(go.Scatter(
-            x=list(anomaly_x), y=list(anomaly_y), mode="markers",
-            name="Аномалия (>1.5σ)",
+            x=months, y=list(trend), mode="lines",
+            name="HP filter тренди",
+            line=dict(color="#1B3A6B", width=2.6),
+            hovertemplate="%{x|%b %Y}<br>Тренд: %{y:.2f}<extra></extra>",
+        ))
+    # Forecast — full mode only
+    if show_forecast:
+        fig.add_trace(go.Scatter(
+            x=fc_months, y=list(forecast_mean), mode="lines+markers",
+            name="ML прогноз",
+            line=dict(color="#7C3AED", width=2.5, dash="dash"),
+            marker=dict(size=6, color="#7C3AED"),
+            hovertemplate="%{x|%b %Y}<br>Прогноз: %{y:.2f}<extra></extra>",
+        ))
+    # Anomalies — full or anomalies-only mode; split high vs low
+    if show_anomalies and anom_high_x:
+        fig.add_trace(go.Scatter(
+            x=list(anom_high_x), y=list(anom_high_y), mode="markers",
+            name="Юқори аномалия",
             marker=dict(size=15, color="rgba(220,38,38,0.55)",
                         line=dict(color="#DC2626", width=2), symbol="circle"),
-            hovertemplate="<b>Аномалия</b><br>%{x|%b %Y}<br>%{y:.2f}<extra></extra>",
+            hovertemplate="<b>Юқори аномалия</b><br>%{x|%b %Y}<br>%{y:.2f}<extra></extra>",
+        ))
+    if show_anomalies and anom_low_x:
+        fig.add_trace(go.Scatter(
+            x=list(anom_low_x), y=list(anom_low_y), mode="markers",
+            name="Паст аномалия",
+            marker=dict(size=15, color="rgba(124,58,237,0.55)",
+                        line=dict(color="#7C3AED", width=2), symbol="circle"),
+            hovertemplate="<b>Паст аномалия</b><br>%{x|%b %Y}<br>%{y:.2f}<extra></extra>",
         ))
     fig.update_layout(
         height=420, margin=dict(l=70, r=30, t=20, b=80),

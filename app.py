@@ -107,6 +107,24 @@ selected_indicator: str = st.query_params.get("indicator", "npl_pct")
 if selected_indicator not in HISTORICAL_INDICATOR_IDS:
     selected_indicator = "npl_pct"
 
+# Historical-view extras matching the View 4 mockup header.
+RANGE_OPTIONS = {"1y": "1 йиллик", "3y": "3 йиллик", "5y": "5 йиллик (2021–2025)",
+                  "10y": "10 йиллик", "all": "Барчаси"}
+GRAN_OPTIONS = {"month": "Ой", "quarter": "Чорак", "year": "Йил"}
+DISPLAY_OPTIONS = {"full": "Тренд + Прогноз", "fact": "Фақат факт", "anomalies": "Аномалиялар"}
+
+selected_range: str = st.query_params.get("range", "5y")
+if selected_range not in RANGE_OPTIONS:
+    selected_range = "5y"
+
+selected_gran: str = st.query_params.get("gran", "month")
+if selected_gran not in GRAN_OPTIONS:
+    selected_gran = "month"
+
+selected_display: str = st.query_params.get("display", "full")
+if selected_display not in DISPLAY_OPTIONS:
+    selected_display = "full"
+
 
 # ---------- Page chrome (subtitle differs by view path) ----------
 
@@ -126,6 +144,17 @@ else:
 
 # ---------- Render navy header (title + 3 native <select> chips) ----------
 
+historical_chips = None
+if selected_view == "historical":
+    historical_chips = [
+        {"param": "range", "label": "Давр", "current": selected_range,
+         "options": RANGE_OPTIONS},
+        {"param": "gran", "label": "Қадам", "current": selected_gran,
+         "options": GRAN_OPTIONS},
+        {"param": "display", "label": "Кўрсатиш", "current": selected_display,
+         "options": DISPLAY_OPTIONS},
+    ]
+
 ui.render_header(
     year_options=YEAR_OPTIONS,
     quarter_options=QUARTER_OPTIONS,
@@ -133,6 +162,7 @@ ui.render_header(
     current_quarter=selected_quarter,
     current_region=selected_region,
     subtitle=page_subtitle,
+    historical_chips=historical_chips,
 )
 
 
@@ -383,13 +413,31 @@ def render_historical_view() -> None:
         ]
         series_df = sub.sort_values("month")
 
+    # Period range filter — keep only the last N years of data.
+    if selected_range != "all":
+        years_back = int(selected_range.rstrip("y"))
+        if not series_df.empty:
+            data_max = pd.to_datetime(series_df["month"]).max()
+            range_cutoff = data_max - pd.DateOffset(years=years_back)
+            series_df = series_df[pd.to_datetime(series_df["month"]) >= range_cutoff]
+
+    # Granularity resampling — month → quarter or year (mean aggregation for
+    # rate-style indicators; treats time series as average rather than sum).
+    if selected_gran in ("quarter", "year"):
+        freq = "QE" if selected_gran == "quarter" else "YE"
+        series_df = series_df.copy()
+        series_df["month"] = pd.to_datetime(series_df["month"])
+        series_df = (series_df.set_index("month")
+                              .resample(freq)["value"].mean()
+                              .reset_index())
+
     months = pd.to_datetime(series_df["month"]).tolist()
     values = series_df["value"].to_numpy()
 
     if len(values) < 4:
         st.warning(
-            f"Танланган давр учун маълумот етарли эмас ({len(values)} ой). "
-            "Йил/чоракни кейинги даврга ўзгартиринг."
+            f"Танланган давр учун маълумот етарли эмас ({len(values)} нуқта). "
+            "Давр ёки қадамни ўзгартиринг."
         )
         return
 
@@ -401,8 +449,12 @@ def render_historical_view() -> None:
     anom_records = analysis.anomaly_records(
         pd.Series(months), pd.Series(values), threshold=1.5
     )
-    anom_x = [r["month"] for r in anom_records]
-    anom_y = [r["value"] for r in anom_records]
+    # Split anomalies by direction so the chart can colour high (red) vs
+    # low (purple) markers, matching the View 4 mockup legend.
+    anom_high_x = [r["month"] for r in anom_records if r["direction"] == "high"]
+    anom_high_y = [r["value"] for r in anom_records if r["direction"] == "high"]
+    anom_low_x = [r["month"] for r in anom_records if r["direction"] == "low"]
+    anom_low_y = [r["value"] for r in anom_records if r["direction"] == "low"]
 
     def _build_indicator_url(**overrides: str) -> str:
         """Indicator selector hrefs preserve every other URL param."""
@@ -434,7 +486,9 @@ def render_historical_view() -> None:
         st.plotly_chart(
             charts.historical_chart(
                 months, values, trend, forecast["forecast"],
-                forecast["lower"], forecast["upper"], anom_x, anom_y, y_axis,
+                forecast["lower"], forecast["upper"],
+                anom_high_x, anom_high_y, anom_low_x, anom_low_y,
+                y_axis, display_mode=selected_display,
             ),
             width="stretch", config={"displayModeBar": False},
         )

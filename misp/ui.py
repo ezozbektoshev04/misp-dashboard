@@ -453,6 +453,7 @@ def render_header(
     current_quarter: str,
     current_region: str | None,
     subtitle: str | None = None,
+    historical_chips: list[dict] | None = None,
 ) -> None:
     """Navy banner with title + 4 inline native HTML <select> chips.
 
@@ -500,6 +501,29 @@ def render_header(
         for q in quarter_options
     )
 
+    # If we're in historical view, the period filter (year/quarter) is bypassed
+    # — instead surface the View-4-specific chips: range / granularity / display.
+    is_historical_view = historical_chips is not None
+    historical_chips_html = ""
+    if is_historical_view:
+        for chip in historical_chips:
+            param_name = chip["param"]
+            current_value = chip["current"]
+            label = chip["label"]
+            options = chip["options"]  # dict[value, display_label]
+            items = "".join(
+                f'<li><a target="_self" href="{_preserve_q(**{param_name: v})}"'
+                f'{" class=\"active\"" if v == current_value else ""}>{lbl}</a></li>'
+                for v, lbl in options.items()
+            )
+            current_label = options.get(current_value, current_value)
+            historical_chips_html += (
+                '<details class="dropdown">'
+                f'<summary class="chip">{label}: {current_label} ▾</summary>'
+                f'<ul class="menu">{items}</ul>'
+                "</details>"
+            )
+
     # Theme toggle: link to opposite mode, preserving everything else.
     if is_dark():
         toggle_href = _preserve_q(theme=None)
@@ -518,6 +542,22 @@ def render_header(
     # Going to historical clears the spatial drill-down (no district level there).
     hist_href = _preserve_q(drop=["district", "mahalla", "block"], view="historical")
 
+    # Period chips: in executive views show year + quarter dropdowns; in
+    # historical view show range / granularity / display chips instead.
+    if is_historical_view:
+        period_chips_html = historical_chips_html
+    else:
+        period_chips_html = (
+            '<details class="dropdown">'
+            f'<summary class="chip">{current_year} йил ▾</summary>'
+            f'<ul class="menu">{year_items}</ul>'
+            '</details>'
+            '<details class="dropdown">'
+            f'<summary class="chip">{current_quarter} чорак ▾</summary>'
+            f'<ul class="menu">{qtr_items}</ul>'
+            '</details>'
+        )
+
     view_chip_label = "📊 Тарихий таҳлил" if is_historical else "🏠 Ижроия хулоса"
     exec_active_cls = ' class="active"' if not is_historical else ""
     hist_active_cls = ' class="active"' if is_historical else ""
@@ -534,14 +574,7 @@ def render_header(
             <div class="sub">{sub_line}</div>
           </div>
           <div class="filters">
-            <details class="dropdown">
-              <summary class="chip">{current_year} йил ▾</summary>
-              <ul class="menu">{year_items}</ul>
-            </details>
-            <details class="dropdown">
-              <summary class="chip">{current_quarter} чорак ▾</summary>
-              <ul class="menu">{qtr_items}</ul>
-            </details>
+            {period_chips_html}
             <details class="dropdown">
               <summary class="chip">{region_chip} ▾</summary>
               <ul class="menu region-menu">{region_items}</ul>
