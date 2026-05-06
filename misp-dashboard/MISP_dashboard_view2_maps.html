@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>МИСП — Минтақавий хариталар</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8fafc;--card:#fff;--navy:#1B3A6B;--teal:#028090;--gold:#C8922A;--red:#DC2626;--green:#16A34A;--orange:#EA580C;--purple:#7C3AED;--dt:#1E293B;--mt:#475569;--lt:#94A3B8;--bd:#e2e8f0;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto",sans-serif;--border-radius-lg:8px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--dt:#e2e8f0;--mt:#94a3b8;--lt:#64748b}}
+body{font-family:var(--font-sans);color:var(--dt);background:var(--bg);padding:8px}
+.dash{max-width:1280px;margin:0 auto}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy);border-radius:var(--border-radius-lg);margin-bottom:10px}
+.hdr h1{font-size:15px;font-weight:500;color:#fff;letter-spacing:0.5px}
+.hdr .filters{display:flex;gap:6px}
+.hdr select{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#e2e8f0;cursor:pointer}
+
+.tabs{display:flex;gap:4px;margin-bottom:10px;background:var(--card);padding:6px;border-radius:var(--border-radius-lg);border:0.5px solid var(--bd);overflow-x:auto}
+.tab{font-size:11px;padding:6px 12px;border-radius:6px;border:0.5px solid transparent;background:transparent;color:var(--mt);cursor:pointer;white-space:nowrap;font-weight:500;transition:all 0.15s}
+.tab:hover{background:var(--bg);color:var(--dt)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.row{display:grid;gap:10px;margin-bottom:10px}
+.r3-1{grid-template-columns:2.2fr 1fr}
+.r2{grid-template-columns:1fr 1fr}
+.r4{grid-template-columns:repeat(4,1fr)}
+
+.card{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:12px 14px}
+.card-title{font-size:12px;font-weight:500;color:var(--mt);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+
+/* Big map */
+.bigmap{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(4,1fr);gap:4px;height:420px}
+.rg{border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:500;cursor:pointer;transition:all 0.15s;border:1px solid transparent;position:relative;padding:4px}
+.rg:hover{transform:scale(1.04);z-index:3;border-color:var(--navy);box-shadow:0 4px 12px rgba(27,58,107,0.25)}
+.rg.sel{border:2px solid var(--navy);box-shadow:0 0 0 3px rgba(27,58,107,0.18)}
+.rg .nm{font-size:10px;line-height:1.15;text-align:center;opacity:0.9}
+.rg .sc{font-size:18px;font-weight:600;line-height:1}
+.rg .tr{position:absolute;top:4px;right:6px;font-size:9px;font-weight:500}
+
+.legend{display:flex;gap:14px;font-size:10px;color:var(--mt);margin-top:10px;flex-wrap:wrap;justify-content:center}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend .sq{width:12px;height:12px;border-radius:2px;flex-shrink:0;border:0.5px solid var(--bd)}
+
+/* Region detail panel */
+.detail-hdr{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:0.5px solid var(--bd);margin-bottom:10px}
+.detail-hdr .nm{font-size:16px;font-weight:600;color:var(--dt)}
+.detail-hdr .sub{font-size:10px;color:var(--mt);margin-top:2px}
+.detail-hdr .scbox{text-align:right}
+.detail-hdr .sc{font-size:32px;font-weight:600;line-height:1;color:var(--teal)}
+.detail-hdr .lbl{font-size:9px;color:var(--lt);text-transform:uppercase;letter-spacing:0.5px}
+
+.minibar{display:flex;flex-direction:column;gap:6px}
+.mb-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.mb-lbl{flex:0 0 90px;color:var(--mt);font-size:10px}
+.mb-bar{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden;position:relative}
+.mb-fill{height:100%;border-radius:3px}
+.mb-val{flex:0 0 28px;text-align:right;font-weight:600;font-size:11px}
+
+/* Indicator list */
+.ind-list{display:flex;flex-direction:column;gap:6px}
+.ind{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:6px 8px;background:var(--bg);border-radius:5px;border-left:3px solid var(--bd)}
+.ind.up{border-left-color:var(--green)}
+.ind.down{border-left-color:var(--red)}
+.ind .lb{color:var(--dt);font-weight:500}
+.ind .vl{font-size:10px;color:var(--mt)}
+
+/* District grid */
+.dist-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.dist{padding:8px 4px;border-radius:4px;text-align:center;font-size:10px;cursor:pointer;border:0.5px solid var(--bd);font-weight:500;transition:transform 0.1s}
+.dist:hover{transform:scale(1.06);z-index:2;position:relative}
+.dist .dn{font-size:9px;opacity:0.8;line-height:1.1}
+.dist .dv{font-size:13px;font-weight:600;margin-top:2px}
+
+/* Comparison */
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.cmp-side{padding:10px;background:var(--bg);border-radius:6px;border:0.5px solid var(--bd)}
+.cmp-name{font-weight:600;font-size:13px;margin-bottom:6px;color:var(--dt)}
+.cmp-vs{font-size:18px;font-weight:600;color:var(--lt)}
+
+.kpi-mini{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:0.5px solid var(--bd)}
+.kpi-mini:last-child{border-bottom:none}
+.kpi-mini .l{color:var(--mt)}
+.kpi-mini .v{font-weight:600}
+
+.ts{font-size:10px;color:var(--lt);margin-top:4px}
+button{cursor:pointer;border:0.5px solid var(--bd);background:var(--card);color:var(--dt);border-radius:6px;font-family:inherit}
+button:hover{background:var(--bg)}
+</style>
+</head>
+<body>
+<h2 style="position:absolute;left:-9999px">МИСП Регионал хариталар</h2>
+
+<div class="dash">
+<div class="hdr">
+  <h1>МИСП — Минтақавий хариталар (КЎРИНИШ 2)</h1>
+  <div class="filters">
+    <select><option>2025 йил</option><option>2024 йил</option></select>
+    <select><option>III чорак</option><option>II чорак</option></select>
+    <select><option>Хариталаш режими</option><option>Скоркард</option><option>Таққослама</option></select>
+  </div>
+</div>
+
+<!-- Block selector -->
+<div class="tabs">
+  <button class="tab active" onclick="setBlock(0,this)">Ялпи МИСП</button>
+  <button class="tab" onclick="setBlock(1,this)">I. Иқтисодий фаоллик</button>
+  <button class="tab" onclick="setBlock(2,this)">II. Меҳнат бозори</button>
+  <button class="tab" onclick="setBlock(3,this)">III. Тадбиркорлик</button>
+  <button class="tab" onclick="setBlock(4,this)">IV. Инсоний капитал</button>
+  <button class="tab" onclick="setBlock(5,this)">V. Инфратузилма</button>
+  <button class="tab" onclick="setBlock(6,this)">VI. Молиявий инклюзия</button>
+  <button class="tab" onclick="setBlock(7,this)">VII. Экологик барқарорлик</button>
+</div>
+
+<div class="row r3-1">
+  <!-- Big map -->
+  <div class="card">
+    <div class="card-title"><span>Ўзбекистон вилоятлари — <span id="blockName">Ялпи МИСП</span></span><span class="badge" style="background:#E6F1FB;color:#0C447C">14 вилоят · 2025 Q3</span></div>
+    <div class="bigmap" id="bigmap"></div>
+    <div class="legend">
+      <span><span class="sq" style="background:#E6F1FB"></span>Яхши ≥70</span>
+      <span><span class="sq" style="background:#E1F5EE"></span>Ўрта 50–69</span>
+      <span><span class="sq" style="background:#FAEEDA"></span>Хавф 30–49</span>
+      <span><span class="sq" style="background:#FAECE7"></span>Тангли &lt;30</span>
+      <span style="color:var(--lt);margin-left:auto">Ҳужайра ўлчами ≈ ҳудуд</span>
+    </div>
+  </div>
+
+  <!-- Region detail -->
+  <div class="card" id="detailCard">
+    <div class="detail-hdr">
+      <div>
+        <div class="nm" id="dNm">Самарқанд</div>
+        <div class="sub">Аҳоли ~4.1 млн · 14 туман</div>
+      </div>
+      <div class="scbox">
+        <div class="sc" id="dSc">57</div>
+        <div class="lbl">МИСП балл</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:500;color:var(--mt);margin-bottom:8px">7 БЛОК ТАҚСИМОТИ</div>
+    <div class="minibar" id="dBars"></div>
+
+    <div style="font-size:11px;font-weight:500;color:var(--mt);margin:14px 0 8px">КЎТАРАЁТГАН КЎРСАТКИЧЛАР</div>
+    <div class="ind-list">
+      <div class="ind up"><span class="lb">Туризм келтуркси</span><span class="vl">+18.3% ↗</span></div>
+      <div class="ind up"><span class="lb">Янги корхоналар</span><span class="vl">+12.1% ↗</span></div>
+      <div class="ind up"><span class="lb">Мактаб қамрови</span><span class="vl">98.2% ↗</span></div>
+    </div>
+
+    <div style="font-size:11px;font-weight:500;color:var(--mt);margin:12px 0 8px">ТУШИРАЁТГАН КЎРСАТКИЧЛАР</div>
+    <div class="ind-list">
+      <div class="ind down"><span class="lb">НПЛ улуши</span><span class="vl">11.8% ↘</span></div>
+      <div class="ind down"><span class="lb">Сув истеъмоли</span><span class="vl">+8.4% ↘</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- District zoom + comparison -->
+<div class="row r2">
+  <div class="card">
+    <div class="card-title"><span>Туман даражасига zoom · <b id="distRegion">Самарқанд вилояти</b></span><span class="badge" style="background:#FAEEDA;color:#633806">14 туман · прокси</span></div>
+    <div class="dist-grid" id="distGrid"></div>
+    <div class="ts" style="margin-top:8px">Прокси усул: электр энергия + логистика + солиқ базаси (АТБ РЭМС методологияси)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Вилоятлар таққослаш</span>
+      <span><select id="cmpA" onchange="redraw()"><option value="Самарқанд">Самарқанд</option><option value="Бухоро">Бухоро</option><option value="Жиззах">Жиззах</option></select> vs <select id="cmpB" onchange="redraw()"><option value="Андижон">Андижон</option><option value="Фарғона">Фарғона</option><option value="Наманган">Наманган</option></select></span>
+    </div>
+    <div class="cmp">
+      <div class="cmp-side">
+        <div class="cmp-name" id="cAName">Самарқанд</div>
+        <div class="kpi-mini"><span class="l">МИСП балл</span><span class="v" id="cAScore">57</span></div>
+        <div class="kpi-mini"><span class="l">Аҳоли (млн)</span><span class="v">4.1</span></div>
+        <div class="kpi-mini"><span class="l">Иш ҳақи (млн сўм)</span><span class="v">3.8</span></div>
+        <div class="kpi-mini"><span class="l">Янги корхона</span><span class="v">+12.1%</span></div>
+        <div class="kpi-mini"><span class="l">Бандлик</span><span class="v">86.4%</span></div>
+        <div class="kpi-mini"><span class="l">Туризм улуши</span><span class="v" style="color:var(--green)">Юқори</span></div>
+        <div class="kpi-mini"><span class="l">Тренд (6 ой)</span><span class="v" style="color:var(--green)">+3.2 пункт</span></div>
+      </div>
+      <div class="cmp-vs">VS</div>
+      <div class="cmp-side">
+        <div class="cmp-name" id="cBName">Андижон</div>
+        <div class="kpi-mini"><span class="l">МИСП балл</span><span class="v" id="cBScore" style="color:var(--green)">63</span></div>
+        <div class="kpi-mini"><span class="l">Аҳоли (млн)</span><span class="v">3.5</span></div>
+        <div class="kpi-mini"><span class="l">Иш ҳақи (млн сўм)</span><span class="v">3.4</span></div>
+        <div class="kpi-mini"><span class="l">Янги корхона</span><span class="v">+9.4%</span></div>
+        <div class="kpi-mini"><span class="l">Бандлик</span><span class="v">88.1%</span></div>
+        <div class="kpi-mini"><span class="l">Туризм улуши</span><span class="v" style="color:var(--orange)">Паст</span></div>
+        <div class="kpi-mini"><span class="l">Тренд (6 ой)</span><span class="v" style="color:var(--green)">+4.1 пункт</span></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:8px 10px;background:var(--bg);border-radius:6px;font-size:11px;color:var(--mt);border-left:3px solid var(--teal)">
+      <b style="color:var(--dt)">Авто-таҳлил:</b> Андижон саноат бўйича 6 пункт устун; Самарқанд хизматлар секторида устун. Икала вилоят ҳам инфратузилма блокида ўрта позицияда.
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px">
+  <div style="font-size:10px;color:var(--lt)">Охирги янгиланиш: 2025-09-15 · Манба: ЎзСТАТ, МДА Иқтисодиёт, Марказий банк</div>
+  <div style="display:flex;gap:6px">
+    <button style="font-size:10px;padding:4px 10px" onclick="goView(1)">← Ижроия хулоса</button>
+    <button style="font-size:10px;padding:4px 10px" onclick="goView(3)">Вилоят профили →</button>
+  </div>
+</div>
+</div>
+
+<script>
+// 14 regions with 7-block scores; c=[colStart,colEnd,rowStart,rowEnd] (CSS grid line numbers)
+const regions=[
+  {n:"Қорақалп.",sn:"Қорақалпоғистон Р.",p:2.0,c:[1,3,1,3],s:[28,25,30,18,32,22,25,38]},
+  {n:"Хоразм",sn:"Хоразм вилояти",p:1.9,c:[3,4,1,2],s:[45,48,42,38,52,55,40,58]},
+  {n:"Бухоро",sn:"Бухоро вилояти",p:2.0,c:[3,5,2,3],s:[52,55,48,52,58,50,46,55]},
+  {n:"Навоий",sn:"Навоий вилояти",p:1.1,c:[4,6,1,2],s:[58,70,52,55,48,60,62,55]},
+  {n:"Жиззах",sn:"Жиззах вилояти",p:1.5,c:[5,7,2,3],s:[50,58,48,40,55,45,42,52]},
+  {n:"Тошкент ш.",sn:"Тошкент шаҳри",p:4.0,c:[6,8,1,2],s:[74,82,71,78,80,75,68,62]},
+  {n:"Тошкент в.",sn:"Тошкент вилояти",p:2.9,c:[7,8,2,3],s:[68,75,66,72,70,68,60,58]},
+  {n:"Қашқадарё",sn:"Қашқадарё вилояти",p:3.6,c:[1,3,3,4],s:[51,58,45,50,52,48,42,55]},
+  {n:"Сурхон.",sn:"Сурхондарё вилояти",p:2.8,c:[3,5,3,4],s:[38,40,35,30,42,38,32,48]},
+  {n:"Самарқанд",sn:"Самарқанд вилояти",p:4.1,c:[5,6,3,4],s:[57,61,54,48,72,55,43,66]},
+  {n:"Сирдарё",sn:"Сирдарё вилояти",p:0.9,c:[6,7,3,4],s:[30,28,32,22,35,30,28,33]},
+  {n:"Наманган",sn:"Наманган вилояти",p:3.1,c:[5,7,4,5],s:[55,52,58,55,58,50,48,60]},
+  {n:"Андижон",sn:"Андижон вилояти",p:3.5,c:[7,8,3,4],s:[63,68,60,66,64,62,55,60]},
+  {n:"Фарғона",sn:"Фарғона вилояти",p:4.0,c:[7,8,4,5],s:[61,66,58,64,67,55,52,56]}
+];
+
+const blockNames=["Ялпи МИСП","I. Иқтисодий","II. Меҳнат","III. Тадбиркорлик","IV. Инсоний","V. Инфра","VI. Молия","VII. Эколог."];
+let activeBlock=0, selectedIdx=9;
+
+function colorOf(s){
+  if(s>=70) return {bg:"#E6F1FB",fg:"#0C447C"};
+  if(s>=50) return {bg:"#E1F5EE",fg:"#085041"};
+  if(s>=30) return {bg:"#FAEEDA",fg:"#633806"};
+  return {bg:"#FAECE7",fg:"#712B13"};
+}
+function trendArrow(s){
+  // synthetic trend
+  const t=(s%7)-3;
+  if(t>1)return {t:"↗",c:"#16A34A"};
+  if(t<-1)return {t:"↘",c:"#DC2626"};
+  return {t:"→",c:"#94A3B8"};
+}
+
+function buildMap(){
+  const map=document.getElementById('bigmap');
+  map.innerHTML='';
+  regions.forEach((r,i)=>{
+    const sc=r.s[activeBlock];
+    const col=colorOf(sc);
+    const tr=trendArrow(sc);
+    const sel=i===selectedIdx?' sel':'';
+    const div=document.createElement('div');
+    div.className='rg'+sel;
+    div.style.cssText=`background:${col.bg};color:${col.fg};grid-column:${r.c[0]}/${r.c[1]};grid-row:${r.c[2]}/${r.c[3]}`;
+    div.innerHTML=`<span class="tr" style="color:${tr.c}">${tr.t}</span><span class="sc">${sc}</span><span class="nm">${r.n}</span>`;
+    div.onclick=()=>{selectedIdx=i;buildMap();updateDetail();};
+    map.appendChild(div);
+  });
+}
+
+function updateDetail(){
+  const r=regions[selectedIdx];
+  document.getElementById('dNm').textContent=r.sn;
+  document.getElementById('dSc').textContent=r.s[0];
+  document.getElementById('dSc').style.color=colorOf(r.s[0]).fg;
+  document.getElementById('distRegion').textContent=r.sn;
+
+  const colors=['#1B3A6B','#028090','#7C3AED','#C8922A','#EA580C','#0F766E','#16A34A'];
+  const lbls=['I. Иқтисодий','II. Меҳнат','III. Тадбирк.','IV. Инсоний','V. Инфра','VI. Молия','VII. Эколог.'];
+  document.getElementById('dBars').innerHTML=lbls.map((l,j)=>{
+    const v=r.s[j+1];
+    return `<div class="mb-row"><span class="mb-lbl">${l}</span><span class="mb-bar"><span class="mb-fill" style="width:${v}%;background:${colors[j]}"></span></span><span class="mb-val">${v}</span></div>`;
+  }).join('');
+
+  // Refresh district grid
+  buildDistricts(r);
+}
+
+function buildDistricts(r){
+  // Generate 14 plausible districts based on regional score
+  const grid=document.getElementById('distGrid');
+  const names=['Марказ','Шимол','Жануб','Шарқ','Ғарб','Тоғ','Дашт','Қишлоқ-1','Қишлоқ-2','Қишлоқ-3','Сан.зона','ЭИЗ','Чегара','Янги'];
+  grid.innerHTML='';
+  for(let i=0;i<14;i++){
+    const v=Math.max(15,Math.min(95,Math.round(r.s[0]+(((i*37+r.s[0])%30)-15))));
+    const c=colorOf(v);
+    const d=document.createElement('div');
+    d.className='dist';
+    d.style.cssText=`background:${c.bg};color:${c.fg}`;
+    d.innerHTML=`<div class="dn">${names[i]}</div><div class="dv">${v}</div>`;
+    grid.appendChild(d);
+  }
+}
+
+function setBlock(i,el){
+  activeBlock=i;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('blockName').textContent=blockNames[i];
+  buildMap();
+}
+
+function redraw(){
+  const a=document.getElementById('cmpA').value;
+  const b=document.getElementById('cmpB').value;
+  const ra=regions.find(r=>r.n.startsWith(a.substring(0,5)));
+  const rb=regions.find(r=>r.n.startsWith(b.substring(0,5)));
+  if(ra){document.getElementById('cAName').textContent=ra.sn;document.getElementById('cAScore').textContent=ra.s[0];}
+  if(rb){document.getElementById('cBName').textContent=rb.sn;document.getElementById('cBScore').textContent=rb.s[0];}
+}
+
+function goView(n){alert('Ўтиш: КЎРИНИШ '+n);}
+
+buildMap();
+updateDetail();
+</script>
+</body>
+</html>

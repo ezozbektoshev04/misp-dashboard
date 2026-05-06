@@ -1,0 +1,213 @@
+<h2 class="sr-only">МИСП Regional Economic Health Dashboard mockup for Uzbekistan</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8fafc;--card:#fff;--navy:#1B3A6B;--teal:#028090;--gold:#C8922A;--red:#DC2626;--green:#16A34A;--orange:#EA580C;--purple:#7C3AED;--dt:#1E293B;--mt:#475569;--lt:#94A3B8;--bd:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--dt:#e2e8f0;--mt:#94a3b8;--lt:#64748b}}
+body{font-family:var(--font-sans);color:var(--dt);padding:0}
+.dash{max-width:100%;padding:0.5rem 0}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy);border-radius:var(--border-radius-lg);margin-bottom:12px}
+.hdr h1{font-size:15px;font-weight:500;color:#fff;letter-spacing:0.5px}
+.hdr .filters{display:flex;gap:6px}
+.hdr select{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#e2e8f0;cursor:pointer}
+.row{display:grid;gap:10px;margin-bottom:10px}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r2{grid-template-columns:1fr 1fr}
+.r3-1{grid-template-columns:2fr 1fr}
+.r1-3{grid-template-columns:1fr 2fr}
+.kpi{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:10px 14px;position:relative;overflow:hidden}
+.kpi .accent{position:absolute;top:0;left:0;width:4px;height:100%}
+.kpi .lbl{font-size:11px;color:var(--mt);margin-bottom:2px}
+.kpi .val{font-size:22px;font-weight:500;color:var(--dt)}
+.kpi .chg{font-size:11px;margin-top:2px}
+.card{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:12px 14px}
+.card-title{font-size:12px;font-weight:500;color:var(--mt);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+.map-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(4,1fr);gap:3px;height:180px}
+.region{border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:500;cursor:pointer;transition:transform 0.15s;border:0.5px solid transparent;position:relative}
+.region:hover{transform:scale(1.06);z-index:2;border-color:var(--navy)}
+.region .rname{font-size:8px;line-height:1.1;text-align:center;margin-top:1px;opacity:0.85}
+.region .rscore{font-size:14px;font-weight:500}
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;font-weight:500;font-size:10px;color:var(--mt);padding:4px 6px;border-bottom:0.5px solid var(--bd)}
+.tbl td{padding:5px 6px;border-bottom:0.5px solid var(--bd)}
+.tbl tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.signal-row{display:flex;gap:6px;flex-wrap:wrap}
+.signal{display:flex;align-items:center;gap:4px;font-size:10px;padding:4px 8px;background:var(--card);border:0.5px solid var(--bd);border-radius:6px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.legend{display:flex;gap:10px;font-size:10px;color:var(--mt);margin-top:6px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:3px}
+.legend .sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.sparkline{display:flex;align-items:end;gap:1px;height:28px}
+.sparkline .bar{width:4px;border-radius:1px 1px 0 0;background:var(--teal)}
+.ts{font-size:10px;color:var(--lt);margin-top:4px}
+</style>
+
+<div class="dash">
+<div class="hdr">
+  <h1>МИСП — минтақавий иқтисодий соғлиқ панели</h1>
+  <div class="filters">
+    <select><option>2025 йил</option><option>2024 йил</option></select>
+    <select><option>III чорак</option><option>II чорак</option><option>I чорак</option></select>
+    <select><option>Барча вилоятлар</option><option>Тошкент ш.</option><option>Самарқанд</option></select>
+    <select><option>Барча блоклар</option><option>I. Иқтисодий</option><option>II. Меҳнат</option></select>
+  </div>
+</div>
+
+<div class="row r4">
+  <div class="kpi"><div class="accent" style="background:var(--navy)"></div><div class="lbl">Миллий МИСП индекси</div><div class="val">62.4</div><div class="chg" style="color:var(--green)">+2.1 олдинги чоракдан</div></div>
+  <div class="kpi"><div class="accent" style="background:var(--red)"></div><div class="lbl">Тангли вилоятлар</div><div class="val" style="color:var(--red)">2</div><div class="chg" style="color:var(--lt)">ҚҚР (28.3) · Сирдарё (29.7)</div></div>
+  <div class="kpi"><div class="accent" style="background:var(--green)"></div><div class="lbl">Энг яхши ўсиш</div><div class="val" style="color:var(--green)">Жиззах</div><div class="chg" style="color:var(--green)">+8.4 пункт (42→50.4)</div></div>
+  <div class="kpi"><div class="accent" style="background:var(--orange)"></div><div class="lbl">Фаол огоҳлантиришлар</div><div class="val" style="color:var(--orange)">7</div><div class="chg" style="color:var(--lt)">3 та 3-даража · 4 та 2-даража</div></div>
+</div>
+
+<div class="row r2">
+  <div class="card">
+    <div class="card-title">Минтақавий скоркард харитаси <span class="badge" style="background:#E6F1FB;color:#0C447C">14 вилоят</span></div>
+    <div class="map-grid">
+      <div class="region" style="background:#FAECE7;color:#712B13;grid-column:1/3;grid-row:1/3"><span class="rscore">28</span><span class="rname">Қорақалп.</span></div>
+      <div class="region" style="background:#FAEEDA;color:#633806;grid-column:3/4;grid-row:1/2"><span class="rscore">45</span><span class="rname">Хоразм</span></div>
+      <div class="region" style="background:#FAEEDA;color:#633806;grid-column:3/5;grid-row:2/3"><span class="rscore">52</span><span class="rname">Бухоро</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:4/6;grid-row:1/2"><span class="rscore">58</span><span class="rname">Навоий</span></div>
+      <div class="region" style="background:#FAEEDA;color:#633806;grid-column:5/7;grid-row:2/3"><span class="rscore">48</span><span class="rname">Жиззах</span></div>
+      <div class="region" style="background:#E6F1FB;color:#0C447C;grid-column:6/8;grid-row:1/2"><span class="rscore">74</span><span class="rname">Тошкент ш.</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:7/8;grid-row:2/3"><span class="rscore">68</span><span class="rname">Тошкент в.</span></div>
+      <div class="region" style="background:#FAEEDA;color:#633806;grid-column:1/3;grid-row:3/4"><span class="rscore">51</span><span class="rname">Қашқадарё</span></div>
+      <div class="region" style="background:#FAECE7;color:#712B13;grid-column:3/5;grid-row:3/4"><span class="rscore">38</span><span class="rname">Сурхондарё</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:5/6;grid-row:3/4"><span class="rscore">57</span><span class="rname">Самарқанд</span></div>
+      <div class="region" style="background:#FAECE7;color:#712B13;grid-column:6/7;grid-row:3/4"><span class="rscore">30</span><span class="rname">Сирдарё</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:5/7;grid-row:4/5"><span class="rscore">55</span><span class="rname">Наманган</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:7/8;grid-row:3/4"><span class="rscore">63</span><span class="rname">Андижон</span></div>
+      <div class="region" style="background:#E1F5EE;color:#085041;grid-column:7/8;grid-row:4/5"><span class="rscore">61</span><span class="rname">Фарғона</span></div>
+    </div>
+    <div class="legend">
+      <span><span class="sq" style="background:#E6F1FB"></span>Яхши ≥70</span>
+      <span><span class="sq" style="background:#E1F5EE"></span>Ўрта 50–69</span>
+      <span><span class="sq" style="background:#FAEEDA"></span>Хавф 30–49</span>
+      <span><span class="sq" style="background:#FAECE7"></span>Тангли <30</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Самарқанд вилояти — 7 блок профили <span class="badge" style="background:#E1F5EE;color:#085041">57 балл</span></div>
+    <div style="position:relative;width:100%;height:210px">
+      <canvas id="radar" role="img" aria-label="Самарканд 7 блок радар графиги">Самарқанд вилояти 7 блок: Иқтисодий 61, Меҳнат 54, Тадбиркорлик 48, Инсоний 72, Инфра 55, Молиявий 43, Экологик 66.</canvas>
+    </div>
+    <div class="ts" style="text-align:center">Яшил = жорий чорак · Кўк = олдинги чорак</div>
+  </div>
+</div>
+
+<div class="row r3-1">
+  <div class="card">
+    <div class="card-title">Вилоятлар рейтинги ва тренд <span class="badge" style="background:#EEEDFE;color:#3C3489">III чорак 2025</span></div>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Вилоят</th><th>МИСП</th><th>Тренд (6 ой)</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th><th>Сигнал</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td style="font-weight:500">Тошкент ш.</td><td><span class="pill" style="background:#E6F1FB;color:#0C447C">74</span></td><td><div class="sparkline"><div class="bar" style="height:60%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:74%"></div></div></td><td>82</td><td>71</td><td>78</td><td>80</td><td>75</td><td>68</td><td>62</td><td><span class="dot" style="background:var(--green)"></span></td></tr>
+        <tr><td>2</td><td style="font-weight:500">Тошкент вил.</td><td><span class="pill" style="background:#E1F5EE;color:#085041">68</span></td><td><div class="sparkline"><div class="bar" style="height:55%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:68%"></div></div></td><td>75</td><td>66</td><td>72</td><td>70</td><td>68</td><td>60</td><td>58</td><td><span class="dot" style="background:var(--green)"></span></td></tr>
+        <tr><td>3</td><td style="font-weight:500">Андижон</td><td><span class="pill" style="background:#E1F5EE;color:#085041">63</span></td><td><div class="sparkline"><div class="bar" style="height:50%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:63%"></div></div></td><td>68</td><td>60</td><td>66</td><td>64</td><td>62</td><td>55</td><td>60</td><td><span class="dot" style="background:var(--green)"></span></td></tr>
+        <tr><td>4</td><td style="font-weight:500">Фарғона</td><td><span class="pill" style="background:#E1F5EE;color:#085041">61</span></td><td><div class="sparkline"><div class="bar" style="height:58%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:61%"></div></div></td><td>66</td><td>58</td><td>64</td><td>67</td><td>55</td><td>52</td><td>56</td><td><span class="dot" style="background:var(--green)"></span></td></tr>
+        <tr><td>5</td><td style="font-weight:500">Навоий</td><td><span class="pill" style="background:#E1F5EE;color:#085041">58</span></td><td><div class="sparkline"><div class="bar" style="height:52%"></div><div class="bar" style="height:50%"></div><div class="bar" style="height:53%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:58%"></div></div></td><td>70</td><td>52</td><td>55</td><td>48</td><td>60</td><td>62</td><td>55</td><td><span class="dot" style="background:var(--gold)"></span></td></tr>
+        <tr><td style="color:var(--lt)">…</td><td style="color:var(--lt)">… яна 7 вилоят</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr style="background:#FFF5F5"><td>13</td><td style="font-weight:500;color:var(--red)">Сирдарё</td><td><span class="pill" style="background:#FCEBEB;color:#791F1F">30</span></td><td><div class="sparkline"><div class="bar" style="height:40%;background:var(--red)"></div><div class="bar" style="height:38%;background:var(--red)"></div><div class="bar" style="height:35%;background:var(--red)"></div><div class="bar" style="height:33%;background:var(--red)"></div><div class="bar" style="height:31%;background:var(--red)"></div><div class="bar" style="height:30%;background:var(--red)"></div></div></td><td>28</td><td>32</td><td>22</td><td>35</td><td>30</td><td>28</td><td>33</td><td><span class="dot" style="background:var(--red)"></span></td></tr>
+        <tr style="background:#FFF5F5"><td>14</td><td style="font-weight:500;color:var(--red)">Қорақалп. Р.</td><td><span class="pill" style="background:#FCEBEB;color:#791F1F">28</span></td><td><div class="sparkline"><div class="bar" style="height:35%;background:var(--red)"></div><div class="bar" style="height:33%;background:var(--red)"></div><div class="bar" style="height:32%;background:var(--red)"></div><div class="bar" style="height:30%;background:var(--red)"></div><div class="bar" style="height:29%;background:var(--red)"></div><div class="bar" style="height:28%;background:var(--red)"></div></div></td><td>25</td><td>30</td><td>18</td><td>32</td><td>22</td><td>25</td><td>38</td><td><span class="dot" style="background:var(--red)"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="card">
+      <div class="card-title">Фаол огоҳлантиришлар <span class="dot" style="background:var(--red);width:8px;height:8px;animation:pulse 1.5s infinite"></span></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="signal" style="border-left:3px solid var(--red)"><span class="dot" style="background:var(--red)"></span><div><div style="font-weight:500;font-size:10px">ҚҚР · Электр энергия</div><div style="font-size:9px;color:var(--mt)">3 ой кетма-кет -8.2%</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--red)"><span class="dot" style="background:var(--red)"></span><div><div style="font-weight:500;font-size:10px">Сирдарё · Корхоналар</div><div style="font-size:9px;color:var(--mt)">Рег./тугатилган = 0.7</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--red)"><span class="dot" style="background:var(--red)"></span><div><div style="font-weight:500;font-size:10px">ҚҚР · Миграция</div><div style="font-size:9px;color:var(--mt)">Манфий баланс: -12,400</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--orange)"><span class="dot" style="background:var(--orange)"></span><div><div style="font-weight:500;font-size:10px">Хоразм · НПЛ</div><div style="font-size:9px;color:var(--mt)">13.2% (чегара: 10%)</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--orange)"><span class="dot" style="background:var(--orange)"></span><div><div style="font-weight:500;font-size:10px">Сурхондарё · Ёш ишсизлик</div><div style="font-size:9px;color:var(--mt)">24.1% (чегара: 22%)</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--gold)"><span class="dot" style="background:var(--gold)"></span><div><div style="font-weight:500;font-size:10px">Қашқадарё · Буджет</div><div style="font-size:9px;color:var(--mt)">Режадан 18% кам ижро</div></div></div>
+        <div class="signal" style="border-left:3px solid var(--gold)"><span class="dot" style="background:var(--gold)"></span><div><div style="font-weight:500;font-size:10px">Навоий · Сув сарфи</div><div style="font-size:9px;color:var(--mt)">680 м³/1000 USD</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row r2" style="margin-top:2px">
+  <div class="card">
+    <div class="card-title">МИСП тренди: юқори-3 ва паст-3 <span class="badge" style="background:#E1F5EE;color:#085041">12 ой</span></div>
+    <div style="position:relative;width:100%;height:180px">
+      <canvas id="trendChart" role="img" aria-label="12 ойлик МИСП тренд чизиғи">Тошкент ш. ўсиб бормоқда, ҚҚР пасаймоқда.</canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Блоклар бўйича миллий ўртача <span class="badge" style="background:#FAEEDA;color:#633806">III чорак</span></div>
+    <div style="position:relative;width:100%;height:180px">
+      <canvas id="barChart" role="img" aria-label="7 блок бўйича миллий ўртача">I: 58, II: 54, III: 49, IV: 62, V: 52, VI: 45, VII: 55</canvas>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px;margin-top:4px">
+  <div style="font-size:10px;color:var(--lt)">Охирги янгиланиш: 2025-09-15 · Манба: ЎзСТАТ, Марказий банк, МДА Меҳнат, Ўзэнерго</div>
+  <div style="display:flex;gap:6px">
+    <button style="font-size:10px;padding:3px 10px" onclick="sendPrompt('ҚҚР учун батафсил таҳлил бер')">ҚҚР таҳлили ↗</button>
+    <button style="font-size:10px;padding:3px 10px" onclick="sendPrompt('Эрта огоҳлантиришлар бўйича сиёсий тавсиялар')">Тавсиялар ↗</button>
+  </div>
+</div>
+</div>
+
+<style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+const tx = isDark ? '#94a3b8' : '#475569';
+
+new Chart(document.getElementById('radar'),{
+  type:'radar',
+  data:{
+    labels:['I. Иқтисод','II. Меҳнат','III. Тадбирк.','IV. Инсоний','V. Инфра','VI. Молия','VII. Эколог.'],
+    datasets:[
+      {label:'III чорак',data:[61,54,48,72,55,43,66],borderColor:'#028090',backgroundColor:'rgba(2,128,144,0.15)',pointRadius:3,pointBackgroundColor:'#028090',borderWidth:2},
+      {label:'II чорак',data:[55,50,45,70,52,40,62],borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.08)',pointRadius:2,pointBackgroundColor:'#378ADD',borderWidth:1,borderDash:[4,3]}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:tx,backdropColor:'transparent'},grid:{color:isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)'},pointLabels:{font:{size:10},color:tx}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('trendChart'),{
+  type:'line',
+  data:{
+    labels:['Окт','Ноя','Дек','Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен'],
+    datasets:[
+      {label:'Тошкент ш.',data:[68,69,70,70,71,71,72,72,73,73,74,74],borderColor:'#185FA5',borderWidth:2,pointRadius:0,tension:0.3},
+      {label:'Андижон',data:[55,56,57,58,59,59,60,61,61,62,63,63],borderColor:'#028090',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'Фарғона',data:[57,56,56,57,57,58,58,59,59,60,60,61],borderColor:'#1D9E75',borderWidth:1.5,pointRadius:0,tension:0.3},
+      {label:'Сурхондарё',data:[44,43,42,42,41,40,40,39,39,38,38,38],borderColor:'#D85A30',borderWidth:1.5,pointRadius:0,tension:0.3,borderDash:[4,3]},
+      {label:'Сирдарё',data:[38,37,36,35,35,34,33,32,31,31,30,30],borderColor:'#E24B4A',borderWidth:2,pointRadius:0,tension:0.3},
+      {label:'ҚҚР',data:[35,34,33,33,32,31,31,30,29,29,28,28],borderColor:'#A32D2D',borderWidth:2,pointRadius:0,tension:0.3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{y:{min:20,max:80,ticks:{font:{size:9},color:tx},grid:{color:isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.05)'}},x:{ticks:{font:{size:9},color:tx},grid:{display:false}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('barChart'),{
+  type:'bar',
+  data:{
+    labels:['I.Иқтисод','II.Меҳнат','III.Тадбирк','IV.Инсоний','V.Инфра','VI.Молия','VII.Эколог'],
+    datasets:[{data:[58,54,49,62,52,45,55],backgroundColor:['#1B3A6B','#028090','#7C3AED','#C8922A','#EA580C','#0F766E','#16A34A'],borderRadius:4,barThickness:24}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    scales:{x:{min:0,max:100,ticks:{font:{size:9},color:tx},grid:{color:isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.05)'}},y:{ticks:{font:{size:9},color:tx},grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+' балл'}}}
+  }
+});
+</script>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>МИСП — Вилоят профили</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8fafc;--card:#fff;--navy:#1B3A6B;--teal:#028090;--gold:#C8922A;--red:#DC2626;--green:#16A34A;--orange:#EA580C;--purple:#7C3AED;--dt:#1E293B;--mt:#475569;--lt:#94A3B8;--bd:#e2e8f0;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto",sans-serif;--border-radius-lg:8px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--dt:#e2e8f0;--mt:#94a3b8;--lt:#64748b}}
+body{font-family:var(--font-sans);color:var(--dt);background:var(--bg);padding:8px}
+.dash{max-width:1280px;margin:0 auto}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy);border-radius:var(--border-radius-lg);margin-bottom:10px}
+.hdr h1{font-size:15px;font-weight:500;color:#fff;letter-spacing:0.5px}
+.hdr .filters{display:flex;gap:6px}
+.hdr select{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#e2e8f0;cursor:pointer}
+
+/* Region hero */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:18px;padding:14px 18px;background:linear-gradient(135deg,#1B3A6B 0%,#028090 100%);border-radius:var(--border-radius-lg);margin-bottom:10px;align-items:center;color:#fff}
+.hero .id{font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:0.5px;margin-bottom:2px}
+.hero .nm{font-size:26px;font-weight:600;line-height:1}
+.hero .sub{font-size:11px;color:rgba(255,255,255,0.75);margin-top:4px}
+.hero .scbox{text-align:right}
+.hero .sc{font-size:48px;font-weight:600;line-height:1}
+.hero .sc-lbl{font-size:10px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.hero .rk{display:inline-block;background:rgba(255,255,255,0.18);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;margin-top:4px}
+
+.row{display:grid;gap:10px;margin-bottom:10px}
+.r2{grid-template-columns:1fr 1fr}
+.r3{grid-template-columns:1fr 1fr 1fr}
+.r3-1{grid-template-columns:2fr 1fr}
+.r1-2{grid-template-columns:1fr 2fr}
+.r5{grid-template-columns:repeat(5,1fr)}
+
+.card{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:12px 14px}
+.card-title{font-size:12px;font-weight:500;color:var(--mt);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+
+/* KPI strip */
+.kpi-strip{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:10px 12px;text-align:center;position:relative;overflow:hidden}
+.kpi-strip .lbl{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:0.5px}
+.kpi-strip .val{font-size:20px;font-weight:600;color:var(--dt);margin-top:4px;line-height:1}
+.kpi-strip .ch{font-size:10px;margin-top:3px}
+
+/* Similar regions list */
+.sim-list{display:flex;flex-direction:column;gap:6px}
+.sim{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg);border-radius:6px;border:0.5px solid var(--bd)}
+.sim .rk{flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.sim .nm{flex:1;font-size:12px;font-weight:500}
+.sim .sc{font-size:14px;font-weight:600}
+.sim .df{font-size:10px;color:var(--mt);margin-left:6px}
+
+/* Barriers / opportunities */
+.bo-list{display:flex;flex-direction:column;gap:7px}
+.bo{display:flex;gap:8px;padding:8px 10px;background:var(--bg);border-radius:6px;border-left:3px solid var(--bd);font-size:11px}
+.bo.bar{border-left-color:var(--red)}
+.bo.opp{border-left-color:var(--green)}
+.bo .ic{flex:0 0 18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.bo.bar .ic{background:#FCEBEB;color:var(--red)}
+.bo.opp .ic{background:#DCFCE7;color:var(--green)}
+.bo .tx{flex:1}
+.bo .tx .t{font-weight:500;color:var(--dt);font-size:11px}
+.bo .tx .d{font-size:10px;color:var(--mt);margin-top:1px;line-height:1.3}
+
+/* Recommendations */
+.rec{padding:10px 12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--teal);margin-bottom:6px}
+.rec .num{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--teal);color:#fff;font-size:10px;font-weight:600;text-align:center;line-height:18px;margin-right:6px}
+.rec .ti{font-size:11px;font-weight:600;color:var(--dt)}
+.rec .dx{font-size:10px;color:var(--mt);margin-top:3px;line-height:1.4}
+.rec .meta{font-size:9px;color:var(--lt);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.rec .meta b{color:var(--mt);font-weight:500}
+
+.ts{font-size:10px;color:var(--lt);margin-top:4px}
+button{cursor:pointer;border:0.5px solid var(--bd);background:var(--card);color:var(--dt);border-radius:6px;font-family:inherit}
+button:hover{background:var(--bg)}
+
+/* Indicator detail mini cards */
+.ind-mini{padding:8px;background:var(--bg);border-radius:6px;border:0.5px solid var(--bd)}
+.ind-mini .l{font-size:10px;color:var(--mt)}
+.ind-mini .v{font-size:14px;font-weight:600;color:var(--dt);margin-top:2px}
+.ind-mini .c{font-size:10px;margin-top:2px}
+</style>
+</head>
+<body>
+<h2 style="position:absolute;left:-9999px">МИСП Вилоят профили</h2>
+
+<div class="dash">
+<div class="hdr">
+  <h1>МИСП — Вилоят профили (КЎРИНИШ 3)</h1>
+  <div class="filters">
+    <select><option>Самарқанд вилояти</option><option>Бухоро вилояти</option><option>Андижон вилояти</option><option>Қорақалпоғистон Р.</option></select>
+    <select><option>2025 III чорак</option><option>2025 II чорак</option></select>
+    <select><option>3 йиллик тарих</option><option>1 йиллик</option><option>5 йиллик</option></select>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div>
+    <div class="id">ВИЛОЯТ КОДИ · UZ-SA</div>
+    <div class="nm">Самарқанд вилояти</div>
+    <div class="sub">Аҳоли: 4.1 млн · 14 туман · 2 шаҳар · Маркази: Самарқанд</div>
+  </div>
+  <div></div>
+  <div class="scbox">
+    <div class="sc">57</div>
+    <div class="sc-lbl">МИСП балл</div>
+    <div class="rk">10-ўрин · 14 дан · ↑3 пунктга ўсди</div>
+  </div>
+</div>
+
+<!-- KPI strip -->
+<div class="row r5">
+  <div class="kpi-strip"><div class="lbl">ЯИМ ўсиши</div><div class="val">5.8%</div><div class="ch" style="color:var(--green)">+0.4 п.п. ↗</div></div>
+  <div class="kpi-strip"><div class="lbl">Бандлик</div><div class="val">86.4%</div><div class="ch" style="color:var(--green)">+1.2 п.п. ↗</div></div>
+  <div class="kpi-strip"><div class="lbl">Иш ҳақи (млн сўм)</div><div class="val">3.8</div><div class="ch" style="color:var(--green)">+8.2% ↗</div></div>
+  <div class="kpi-strip"><div class="lbl">Туризм оқими</div><div class="val">2.3 млн</div><div class="ch" style="color:var(--green)">+18.3% ↗</div></div>
+  <div class="kpi-strip"><div class="lbl">НПЛ улуши</div><div class="val">11.8%</div><div class="ch" style="color:var(--red)">+1.4 п.п. ↘</div></div>
+</div>
+
+<!-- Radar + 3-year trend -->
+<div class="row r2">
+  <div class="card">
+    <div class="card-title"><span>7 блок профили — Самарқанд</span><span class="badge" style="background:#E1F5EE;color:#085041">III чорак 2025</span></div>
+    <div style="position:relative;width:100%;height:280px"><canvas id="radarBig"></canvas></div>
+    <div style="display:flex;gap:14px;justify-content:center;font-size:10px;color:var(--mt);margin-top:6px">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#028090;display:inline-block"></span>Жорий 2025</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#1B3A6B;display:inline-block"></span>2024</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#94A3B8;display:inline-block"></span>Миллий ўртама</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>3 йиллик МИСП тренди ва прогноз</span><span class="badge" style="background:#EEEDFE;color:#3C3489">2023–2026</span></div>
+    <div style="position:relative;width:100%;height:280px"><canvas id="trendLong"></canvas></div>
+    <div class="ts" style="text-align:center">Доимий чизиқ: фактик · Чизиқли пунктир: ML прогноз (Prophet) · Кўлланка: 80% ишонч интервали</div>
+  </div>
+</div>
+
+<!-- Similar regions + Barriers + Opportunities -->
+<div class="row r3">
+  <div class="card">
+    <div class="card-title"><span>Ўхшаш вилоятлар (k-NN кластер)</span><span class="badge" style="background:#FAEEDA;color:#633806">5 та</span></div>
+    <div class="sim-list">
+      <div class="sim"><span class="rk" style="background:#16A34A">1</span><span class="nm">Бухоро</span><span class="sc">52</span><span class="df">−5</span></div>
+      <div class="sim"><span class="rk" style="background:#16A34A">2</span><span class="nm">Қашқадарё</span><span class="sc">51</span><span class="df">−6</span></div>
+      <div class="sim"><span class="rk" style="background:#94A3B8">3</span><span class="nm">Жиззах</span><span class="sc">50</span><span class="df">−7</span></div>
+      <div class="sim"><span class="rk" style="background:#EA580C">4</span><span class="nm">Хоразм</span><span class="sc">45</span><span class="df">−12</span></div>
+      <div class="sim"><span class="rk" style="background:#16A34A">5</span><span class="nm">Наманган</span><span class="sc">55</span><span class="df">−2</span></div>
+    </div>
+    <div class="ts" style="margin-top:8px">Ўхшашлик: аҳоли · сектор тузилиши · ривожланиш даражаси · 5 ўлчам</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Ўсиш тўсиқлари</span><span class="badge" style="background:#FCEBEB;color:#791F1F">Юқори таъсир</span></div>
+    <div class="bo-list">
+      <div class="bo bar"><span class="ic">!</span><div class="tx"><div class="t">Сув тақчиллиги</div><div class="d">Зарафшон ҳавзаси юкламаси 112%; қишлоқ хўж. зарар 8.4%</div></div></div>
+      <div class="bo bar"><span class="ic">!</span><div class="tx"><div class="t">НПЛ ўсиши</div><div class="d">Ишламайдиган кредитлар 11.8% (миллий: 6.2%)</div></div></div>
+      <div class="bo bar"><span class="ic">!</span><div class="tx"><div class="t">Ёш ишсизлик</div><div class="d">15–29 ёш орасида 19.4% (хавф чегараси: 22%)</div></div></div>
+      <div class="bo bar"><span class="ic">!</span><div class="tx"><div class="t">Туман даражасида тафовут</div><div class="d">Энг яхши/энг паст туман: 2.4х фарқ</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Имкониятлар</span><span class="badge" style="background:#DCFCE7;color:#085041">Юқори потенциал</span></div>
+    <div class="bo-list">
+      <div class="bo opp"><span class="ic">↑</span><div class="tx"><div class="t">Туризм инфраструктураси</div><div class="d">2.3 млн сайёҳ; меҳмонхона занжири 4-юлдузли тошмаси</div></div></div>
+      <div class="bo opp"><span class="ic">↑</span><div class="tx"><div class="t">ЭИЗ Самарқанд</div><div class="d">15 янги резидент 2025 йилда; ТИИ +42%</div></div></div>
+      <div class="bo opp"><span class="ic">↑</span><div class="tx"><div class="t">Олий таълим хабси</div><div class="d">8 университет; SamGU халқаро рейтинги ўсди</div></div></div>
+      <div class="bo opp"><span class="ic">↑</span><div class="tx"><div class="t">Қишлоқ хўжалиги логистикаси</div><div class="d">Янги соил-склад тармоғи; экспорт +24%</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Auto-generated recommendations -->
+<div class="card" style="margin-bottom:10px">
+  <div class="card-title"><span>Сиёсий тавсиялар (авто-генерация — МИСП индекс асосида)</span><span class="badge" style="background:#FCEBEB;color:#791F1F">3 та устувор</span></div>
+  <div class="row r3" style="margin:0">
+    <div>
+      <div class="rec">
+        <div><span class="num">01</span><span class="ti">Сув тежамкор технологияларни жорий этиш</span></div>
+        <div class="dx">Зарафшон ҳавзасида томчилатиб суғориш тизимини 30% майдонга кенгайтириш. Ўрта Осиё ҳамкорлик механизмини фаоллаштириш.</div>
+        <div class="meta"><span><b>Масъул:</b> МДА Сув хўж.</span><span><b>Бюджет:</b> 18 млн USD</span><span><b>Муддат:</b> 2026 Q4</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="rec">
+        <div><span class="num">02</span><span class="ti">НПЛ камайтириш дастури</span></div>
+        <div class="dx">Маҳаллий филиаллар билан реструктурлаштириш меморандуми; рискли секторларга кредит белгиланиши қаттиқлаштириш.</div>
+        <div class="meta"><span><b>Масъул:</b> Марказий банк</span><span><b>Бюджет:</b> Ажратма йўқ</span><span><b>Муддат:</b> 2026 Q2</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="rec">
+        <div><span class="num">03</span><span class="ti">Ёшлар бандлик марказлари</span></div>
+        <div class="dx">5 туманда ёшлар учун касб-ҳунар марказлари; дуал таълим модели (амалиёт + назария); ишга жойлаштириш квотаси.</div>
+        <div class="meta"><span><b>Масъул:</b> МДА Меҳнат</span><span><b>Бюджет:</b> 6 млн USD</span><span><b>Муддат:</b> 2027 Q1</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px">
+  <div style="font-size:10px;color:var(--lt)">Охирги янгиланиш: 2025-09-15 · Манба: ЎзСТАТ, Марказий банк, МДА Меҳнат, Ўзэнерго · Тавсиялар: МИСП ML моделига асосан</div>
+  <div style="display:flex;gap:6px">
+    <button style="font-size:10px;padding:4px 10px">← Хариталар</button>
+    <button style="font-size:10px;padding:4px 10px">Тарихий таҳлил →</button>
+    <button style="font-size:10px;padding:4px 10px;background:var(--navy);color:#fff;border:none">PDF паспорт юклаш</button>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const tx=isDark?'#94a3b8':'#475569';
+const grid=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.05)';
+
+new Chart(document.getElementById('radarBig'),{
+  type:'radar',
+  data:{
+    labels:['I. Иқтисодий','II. Меҳнат','III. Тадбирк.','IV. Инсоний','V. Инфра','VI. Молия','VII. Эколог.'],
+    datasets:[
+      {label:'2025 Q3',data:[61,54,48,72,55,43,66],borderColor:'#028090',backgroundColor:'rgba(2,128,144,0.18)',pointRadius:3,pointBackgroundColor:'#028090',borderWidth:2.5},
+      {label:'2024',data:[56,49,42,68,52,39,60],borderColor:'#1B3A6B',backgroundColor:'rgba(27,58,107,0.08)',pointRadius:2,pointBackgroundColor:'#1B3A6B',borderWidth:1.5,borderDash:[5,4]},
+      {label:'Миллий ўртама',data:[58,54,49,62,52,45,55],borderColor:'#94A3B8',backgroundColor:'transparent',pointRadius:2,pointBackgroundColor:'#94A3B8',borderWidth:1,borderDash:[2,3]}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:10},color:tx,backdropColor:'transparent'},grid:{color:grid},pointLabels:{font:{size:11},color:tx}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// 3-year trend with forecast
+const labels=[];
+for(let y=2023;y<=2025;y++)for(let q=1;q<=4;q++)labels.push(`${y} Q${q}`);
+labels.push('2026 Q1','2026 Q2','2026 Q3'); // forecast
+
+const fact=[42,44,46,48,49,51,52,53,54,55,57,57]; // 12 quarters fact
+const fcst=[null,null,null,null,null,null,null,null,null,null,null,57,59,60,62];
+const factCont=fact.concat([57]); // continue last point to start forecast
+const factPlot=fact.concat([null,null,null]);
+
+const upper=fcst.map((v,i)=>v===null?null:v+(i>=12?(i-11)*1.2:0));
+const lower=fcst.map((v,i)=>v===null?null:v-(i>=12?(i-11)*1.2:0));
+
+new Chart(document.getElementById('trendLong'),{
+  type:'line',
+  data:{
+    labels:labels,
+    datasets:[
+      {label:'Юқори чегара',data:upper,borderColor:'transparent',backgroundColor:'rgba(2,128,144,0.12)',pointRadius:0,fill:'+1',tension:0.3},
+      {label:'Қуйи чегара',data:lower,borderColor:'transparent',backgroundColor:'transparent',pointRadius:0,tension:0.3},
+      {label:'МИСП факт',data:factPlot,borderColor:'#028090',borderWidth:2.5,pointRadius:2,pointBackgroundColor:'#028090',tension:0.25},
+      {label:'Прогноз',data:fcst,borderColor:'#7C3AED',borderWidth:2,borderDash:[5,4],pointRadius:2,pointBackgroundColor:'#7C3AED',tension:0.25},
+      {label:'Миллий ўртама',data:[52,53,54,55,55,56,56,57,57,58,58,58,59,59,60],borderColor:'#94A3B8',borderWidth:1,borderDash:[2,3],pointRadius:0,tension:0.3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{
+      y:{min:30,max:80,ticks:{font:{size:10},color:tx},grid:{color:grid}},
+      x:{ticks:{font:{size:9},color:tx,maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}}
+    },
+    plugins:{legend:{display:false}}
+  }
+});
+</script>
+</body>
+</html>

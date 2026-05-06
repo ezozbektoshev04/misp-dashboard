@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>МИСП — Тарихий таҳлил</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8fafc;--card:#fff;--navy:#1B3A6B;--teal:#028090;--gold:#C8922A;--red:#DC2626;--green:#16A34A;--orange:#EA580C;--purple:#7C3AED;--dt:#1E293B;--mt:#475569;--lt:#94A3B8;--bd:#e2e8f0;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto",sans-serif;--border-radius-lg:8px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--dt:#e2e8f0;--mt:#94a3b8;--lt:#64748b}}
+body{font-family:var(--font-sans);color:var(--dt);background:var(--bg);padding:8px}
+.dash{max-width:1280px;margin:0 auto}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy);border-radius:var(--border-radius-lg);margin-bottom:10px}
+.hdr h1{font-size:15px;font-weight:500;color:#fff;letter-spacing:0.5px}
+.hdr .filters{display:flex;gap:6px}
+.hdr select{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#e2e8f0;cursor:pointer}
+
+.row{display:grid;gap:10px;margin-bottom:10px}
+.r2{grid-template-columns:1fr 1fr}
+.r3{grid-template-columns:1fr 1fr 1fr}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r1-3{grid-template-columns:1fr 3fr}
+.r3-1{grid-template-columns:3fr 1fr}
+
+.card{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:12px 14px}
+.card-title{font-size:12px;font-weight:500;color:var(--mt);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+
+/* Indicator selector */
+.ind-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+.ind-card{padding:8px 10px;background:var(--card);border:0.5px solid var(--bd);border-radius:6px;cursor:pointer;transition:all 0.15s}
+.ind-card:hover{border-color:var(--navy)}
+.ind-card.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ind-card.active .ll,.ind-card.active .vv{color:#fff}
+.ind-card.active .vv{opacity:1}
+.ind-card .ll{font-size:10px;color:var(--mt)}
+.ind-card .vv{font-size:14px;font-weight:600;color:var(--dt);margin-top:2px}
+.ind-card .cc{font-size:9px;margin-top:2px}
+
+/* Anomaly badges */
+.anom-list{display:flex;flex-direction:column;gap:6px}
+.anom{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border-radius:6px;border-left:3px solid var(--orange);font-size:11px}
+.anom.hi{border-left-color:var(--red)}
+.anom.lo{border-left-color:var(--purple)}
+.anom .dt{flex:0 0 70px;font-size:10px;color:var(--mt);font-weight:500}
+.anom .tl{flex:1}
+.anom .vl{font-weight:600;font-size:11px}
+.anom .sg{font-size:10px;color:var(--mt);margin-top:1px}
+
+/* HP filter / cycle */
+.cycle-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.cs{padding:8px 10px;background:var(--bg);border-radius:6px;border:0.5px solid var(--bd);text-align:center}
+.cs .l{font-size:9px;color:var(--mt);text-transform:uppercase;letter-spacing:0.5px}
+.cs .v{font-size:15px;font-weight:600;margin-top:3px}
+
+/* Forecast scenarios */
+.scen{display:flex;flex-direction:column;gap:6px}
+.sc-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-radius:6px;border-left:3px solid var(--bd)}
+.sc-row.opt{border-left-color:var(--green)}
+.sc-row.bas{border-left-color:var(--teal)}
+.sc-row.pes{border-left-color:var(--red)}
+.sc-row .dt{font-weight:600;font-size:11px;flex:1}
+.sc-row .vl{font-size:14px;font-weight:600}
+.sc-row .pr{font-size:9px;color:var(--mt);background:var(--card);padding:2px 6px;border-radius:8px;border:0.5px solid var(--bd)}
+
+/* Stats table */
+.stats-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.stats-tbl th{text-align:left;font-weight:500;font-size:10px;color:var(--mt);padding:5px 6px;border-bottom:0.5px solid var(--bd)}
+.stats-tbl td{padding:5px 6px;border-bottom:0.5px solid var(--bd)}
+.stats-tbl tr:last-child td{border-bottom:none}
+
+.ts{font-size:10px;color:var(--lt);margin-top:4px}
+button{cursor:pointer;border:0.5px solid var(--bd);background:var(--card);color:var(--dt);border-radius:6px;font-family:inherit}
+button:hover{background:var(--bg)}
+
+.kpi-strip{background:var(--card);border:0.5px solid var(--bd);border-radius:var(--border-radius-lg);padding:10px 12px;text-align:center;position:relative;overflow:hidden}
+.kpi-strip .accent{position:absolute;top:0;left:0;width:4px;height:100%}
+.kpi-strip .lbl{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:0.5px}
+.kpi-strip .val{font-size:18px;font-weight:600;color:var(--dt);margin-top:4px;line-height:1}
+.kpi-strip .ch{font-size:10px;margin-top:3px}
+</style>
+</head>
+<body>
+<h2 style="position:absolute;left:-9999px">МИСП Тарихий таҳлил</h2>
+
+<div class="dash">
+<div class="hdr">
+  <h1>МИСП — Тарихий таҳлил ва прогноз (КЎРИНИШ 4)</h1>
+  <div class="filters">
+    <select><option>Ялпи Ўзбекистон</option><option>Самарқанд вилояти</option><option>Қорақалпоғистон Р.</option><option>Тошкент ш.</option></select>
+    <select><option>5 йиллик (2021–2025)</option><option>3 йиллик</option><option>10 йиллик</option></select>
+    <select><option>Ой</option><option>Чорак</option><option>Йил</option></select>
+    <select><option>Тренд + Прогноз</option><option>Фақат факт</option><option>Аномалиялар</option></select>
+  </div>
+</div>
+
+<!-- Indicator selector -->
+<div class="ind-bar">
+  <div class="ind-card active" onclick="setInd(0,this)"><div class="ll">Саноат ИИ</div><div class="vv">+6.4%</div><div class="cc" style="color:#fff;opacity:0.85">↗ ўсиш</div></div>
+  <div class="ind-card" onclick="setInd(1,this)"><div class="ll">Чакана савдо</div><div class="vv">+8.1%</div><div class="cc" style="color:var(--green)">↗ ўсиш</div></div>
+  <div class="ind-card" onclick="setInd(2,this)"><div class="ll">Бандлик</div><div class="vv">85.7%</div><div class="cc" style="color:var(--green)">+0.6 п.п.</div></div>
+  <div class="ind-card" onclick="setInd(3,this)"><div class="ll">Инфляция</div><div class="vv">9.8%</div><div class="cc" style="color:var(--orange)">↗ юқори</div></div>
+  <div class="ind-card" onclick="setInd(4,this)"><div class="ll">НПЛ</div><div class="vv">6.2%</div><div class="cc" style="color:var(--red)">↗ хавф</div></div>
+  <div class="ind-card" onclick="setInd(5,this)"><div class="ll">Электр истеъмол</div><div class="vv">+4.2%</div><div class="cc" style="color:var(--green)">↗ норма</div></div>
+</div>
+
+<!-- KPI summary for selected indicator -->
+<div class="row r4">
+  <div class="kpi-strip"><div class="accent" style="background:var(--teal)"></div><div class="lbl">5 йиллик ўртама</div><div class="val">+5.8%</div><div class="ch" style="color:var(--lt)">базис чизиқ</div></div>
+  <div class="kpi-strip"><div class="accent" style="background:var(--green)"></div><div class="lbl">Жорий қиймат</div><div class="val">+6.4%</div><div class="ch" style="color:var(--green)">базисдан +0.6 п.п.</div></div>
+  <div class="kpi-strip"><div class="accent" style="background:var(--orange)"></div><div class="lbl">Аномалиялар (12 ой)</div><div class="val">3</div><div class="ch" style="color:var(--lt)">2σ қоидаси</div></div>
+  <div class="kpi-strip"><div class="accent" style="background:var(--purple)"></div><div class="lbl">6 ой прогноз</div><div class="val">+5.9%</div><div class="ch" style="color:var(--lt)">±1.2 п.п. ИИ</div></div>
+</div>
+
+<!-- Main historical chart -->
+<div class="card" style="margin-bottom:10px">
+  <div class="card-title"><span>Саноат ишлаб чиқариш индекси · 2021–2026 (тарих + прогноз)</span><span class="badge" style="background:#EEEDFE;color:#3C3489">5+ йиллик</span></div>
+  <div style="position:relative;width:100%;height:320px"><canvas id="mainChart"></canvas></div>
+  <div style="display:flex;gap:18px;justify-content:center;font-size:10px;color:var(--mt);margin-top:10px;flex-wrap:wrap">
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:2px;background:#028090;display:inline-block"></span>Хом маълумот</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:2px;background:#1B3A6B;display:inline-block"></span>HP filter тренди</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:2px;background:#7C3AED;border-bottom:dashed;display:inline-block"></span>ML прогноз</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:rgba(124,58,237,0.15);display:inline-block"></span>Ишонч интервали</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#DC2626;border-radius:50%;display:inline-block"></span>Юқори аномалия</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#7C3AED;border-radius:50%;display:inline-block"></span>Паст аномалия</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:rgba(220,38,38,0.10);display:inline-block"></span>Хавф зонаси</span>
+  </div>
+</div>
+
+<!-- Anomalies + HP cycle -->
+<div class="row r2">
+  <div class="card">
+    <div class="card-title"><span>Аникланган аномалиялар</span><span class="badge" style="background:#FCEBEB;color:#791F1F">3 та · 2σ +</span></div>
+    <div class="anom-list">
+      <div class="anom hi"><div class="dt">2024-Q2</div><div class="tl"><div class="vl">+11.4% (норма: 5.6 ± 1.8)</div><div class="sg">Тошкент в. саноат портал ишга тушиши; +3.2σ</div></div></div>
+      <div class="anom lo"><div class="dt">2024-Q4</div><div class="tl"><div class="vl">+1.2% (норма: 5.6 ± 1.8)</div><div class="sg">Энергия таъминоти узилиши; қишки период; −2.4σ</div></div></div>
+      <div class="anom hi"><div class="dt">2025-Q3</div><div class="tl"><div class="vl">+8.7% (норма: 5.8 ± 1.6)</div><div class="sg">Янги лойиҳалар; ЭИЗ резидентлар фаоллашуви; +1.8σ</div></div></div>
+    </div>
+    <div class="ts" style="margin-top:8px">Усул: Z-score · seasonal_decompose · ARIMA residuals</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Иқтисодий цикл (HP filter)</span><span class="badge" style="background:#E1F5EE;color:#085041">λ = 1600</span></div>
+    <div style="position:relative;width:100%;height:160px"><canvas id="cycleChart"></canvas></div>
+    <div class="cycle-stat">
+      <div class="cs"><div class="l">Жорий цикл фазаси</div><div class="v" style="color:var(--green)">Кенгайиш</div></div>
+      <div class="cs"><div class="l">Цикл амплитудаси</div><div class="v">±2.4 п.п.</div></div>
+      <div class="cs"><div class="l">Тренд ўсиши</div><div class="v" style="color:var(--teal)">5.9%/йил</div></div>
+      <div class="cs"><div class="l">Цикл ўрта узунлиги</div><div class="v">14 ой</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Forecast scenarios + Statistics -->
+<div class="row r2">
+  <div class="card">
+    <div class="card-title"><span>Прогноз сценариялари (6 ой)</span><span class="badge" style="background:#EEEDFE;color:#3C3489">3 та сценарий</span></div>
+    <div class="scen">
+      <div class="sc-row opt"><div><div class="dt">Оптимистик</div><div style="font-size:10px;color:var(--mt)">ТИИ +20%, экспорт йўли очилиши, ислоҳот тезлашиши</div></div><div class="vl" style="color:var(--green)">+7.8%</div><div class="pr">25%</div></div>
+      <div class="sc-row bas"><div><div class="dt">Базис</div><div style="font-size:10px;color:var(--mt)">Жорий тренд давом этади, бошқа шарт-шароитлар сақланади</div></div><div class="vl" style="color:var(--teal)">+5.9%</div><div class="pr">55%</div></div>
+      <div class="sc-row pes"><div><div class="dt">Пессимистик</div><div style="font-size:10px;color:var(--mt)">Глобал риццессия, энергия нархи ўсиши, ёмғир йўқлиги</div></div><div class="vl" style="color:var(--red)">+3.2%</div><div class="pr">20%</div></div>
+    </div>
+    <div class="ts" style="margin-top:8px">Модел: Prophet + Bayesian VAR · Ишонч: 80% интервал</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Статистик кўрсаткичлар</span><span class="badge" style="background:#FAEEDA;color:#633806">5 йиллик база</span></div>
+    <table class="stats-tbl">
+      <thead><tr><th>Метрика</th><th>Қиймат</th><th>Изоҳ</th></tr></thead>
+      <tbody>
+        <tr><td>Ўртама қиймат (μ)</td><td><b>5.83%</b></td><td>2021–2025</td></tr>
+        <tr><td>Стандарт оғиш (σ)</td><td><b>1.62</b></td><td>паст волатиллик</td></tr>
+        <tr><td>Тренд (OLS slope)</td><td style="color:var(--green)"><b>+0.18</b></td><td>п.п./йил</td></tr>
+        <tr><td>Авто-корреляция (lag-1)</td><td><b>0.74</b></td><td>тренд кучли</td></tr>
+        <tr><td>Мавсумийлик</td><td><b>Q4 пик</b></td><td>+1.2 п.п.</td></tr>
+        <tr><td>Stationarity (ADF)</td><td><b>p = 0.04</b></td><td>қисман статсионар</td></tr>
+        <tr><td>Корреляция: ЯИМ</td><td style="color:var(--teal)"><b>0.82</b></td><td>кучли мусбат</td></tr>
+        <tr><td>Корреляция: Электр</td><td style="color:var(--teal)"><b>0.71</b></td><td>прокси яроқли</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px">
+  <div style="font-size:10px;color:var(--lt)">Охирги янгиланиш: 2025-09-15 · Манба: ЎзСТАТ, Ўзэнерго · Алгоритм: HP filter (λ=1600), Prophet, ARIMA, Z-score 2σ</div>
+  <div style="display:flex;gap:6px">
+    <button style="font-size:10px;padding:4px 10px">← Вилоят профили</button>
+    <button style="font-size:10px;padding:4px 10px">CSV юклаб олиш</button>
+    <button style="font-size:10px;padding:4px 10px;background:var(--navy);color:#fff;border:none">API кириш →</button>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const tx=isDark?'#94a3b8':'#475569';
+const grid=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.05)';
+
+// Generate 5 years of monthly fact data + forecast
+const months=[];
+const mnames=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+for(let y=2021;y<=2026;y++)for(let m=0;m<12;m++)months.push((y%100)+'/'+(m+1));
+
+// Fact: 60 months, then 6 months forecast
+const fact=[3.8,4.1,4.0,4.3,4.5,4.8,4.9,5.1,5.0,4.7,4.2,3.9, // 2021
+  4.1,4.4,4.6,5.0,5.2,5.5,5.7,5.9,5.8,5.5,5.0,4.7, // 2022
+  4.9,5.2,5.4,5.8,6.0,6.3,6.5,6.7,6.5,6.1,5.6,5.3, // 2023
+  5.5,5.8,6.0,11.4,7.5,7.0,6.8,6.6,6.4,5.9,5.0,1.2, // 2024 anomalies in Apr (high) and Dec (low)
+  4.8,5.1,5.4,5.7,6.0,6.3,6.5,6.4,8.7,6.5,6.1,5.7]; // 2025 with anomaly Sep
+const factPlot=fact.concat(Array(12).fill(null));
+
+// HP filter trend approximation (smoothed)
+const trend=[];
+for(let i=0;i<60;i++){
+  let s=0,n=0;
+  for(let j=Math.max(0,i-6);j<=Math.min(59,i+6);j++){s+=fact[j];n++;}
+  trend.push(s/n);
+}
+const trendPlot=trend.concat(Array(12).fill(null));
+
+// Forecast 6 months
+const fcst=Array(60).fill(null).concat([null,5.8,5.9,6.0,6.0,6.1,5.9,null,null,null,null,null]);
+const upper=fcst.map((v,i)=>v===null?null:v+0.8+(i-60)*0.15);
+const lower=fcst.map((v,i)=>v===null?null:v-0.8-(i-60)*0.15);
+
+// Anomaly highlights
+const anomHigh=fact.map(v=>v>=10?v:null).concat(Array(12).fill(null));
+const anomLow=fact.map(v=>v<=2?v:null).concat(Array(12).fill(null));
+const anomMid=fact.map((v,i)=>(i>=60-12 && (v>8&&v<10))?v:null).concat(Array(12).fill(null));
+// Mark Sep 2025 (index 56) anomaly
+anomHigh[56]=fact[56]; // 8.7 — actually mid
+const anomMidFix=Array(72).fill(null);anomMidFix[56]=8.7;
+
+new Chart(document.getElementById('mainChart'),{
+  type:'line',
+  data:{
+    labels:months,
+    datasets:[
+      // Risk zone (above 8% — too volatile)
+      {label:'Юқори чегара зона',data:Array(72).fill(8),borderColor:'transparent',backgroundColor:'rgba(220,38,38,0.07)',pointRadius:0,fill:'+1'},
+      {label:'_helper',data:Array(72).fill(12),borderColor:'transparent',backgroundColor:'transparent',pointRadius:0},
+      // Forecast confidence band
+      {label:'Прогноз ю.',data:upper,borderColor:'transparent',backgroundColor:'rgba(124,58,237,0.13)',pointRadius:0,fill:'+1',tension:0.3},
+      {label:'Прогноз қ.',data:lower,borderColor:'transparent',backgroundColor:'transparent',pointRadius:0,tension:0.3},
+      // HP filter trend
+      {label:'HP тренд',data:trendPlot,borderColor:'#1B3A6B',borderWidth:2.2,pointRadius:0,tension:0.4},
+      // Raw data
+      {label:'Хом маълумот',data:factPlot,borderColor:'#028090',borderWidth:1.4,pointRadius:1,pointBackgroundColor:'#028090',tension:0.15},
+      // Forecast
+      {label:'Прогноз',data:fcst,borderColor:'#7C3AED',borderWidth:2.2,borderDash:[5,4],pointRadius:2,pointBackgroundColor:'#7C3AED',tension:0.3},
+      // Anomaly markers high
+      {label:'Юқори аномалия',data:anomHigh,borderColor:'transparent',backgroundColor:'#DC2626',pointRadius:7,pointBorderColor:'#fff',pointBorderWidth:2,showLine:false},
+      // Anomaly markers low
+      {label:'Паст аномалия',data:anomLow,borderColor:'transparent',backgroundColor:'#7C3AED',pointRadius:7,pointBorderColor:'#fff',pointBorderWidth:2,showLine:false},
+      // Mid anomaly
+      {label:'Ўрта аномалия',data:anomMidFix,borderColor:'transparent',backgroundColor:'#EA580C',pointRadius:6,pointBorderColor:'#fff',pointBorderWidth:2,showLine:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{min:0,max:13,ticks:{font:{size:10},color:tx,callback:v=>v+'%'},grid:{color:grid},title:{display:true,text:'% ўсиш (й/й)',color:tx,font:{size:10}}},
+      x:{ticks:{font:{size:9},color:tx,maxRotation:0,autoSkip:true,maxTicksLimit:14},grid:{display:false}}
+    },
+    plugins:{legend:{display:false},tooltip:{filter:i=>['Хом маълумот','HP тренд','Прогноз'].some(n=>i.dataset.label===n)}}
+  }
+});
+
+// HP cycle component (deviation from trend)
+const cycleData=fact.map((v,i)=>v-trend[i]);
+new Chart(document.getElementById('cycleChart'),{
+  type:'bar',
+  data:{
+    labels:months.slice(0,60),
+    datasets:[{label:'Цикл оғиш',data:cycleData,backgroundColor:cycleData.map(v=>v>=0?'rgba(22,163,74,0.7)':'rgba(220,38,38,0.7)'),borderRadius:1,barThickness:3}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    scales:{
+      y:{ticks:{font:{size:9},color:tx,callback:v=>v+'%'},grid:{color:grid}},
+      x:{ticks:{display:false},grid:{display:false}}
+    },
+    plugins:{legend:{display:false}}
+  }
+});
+
+function setInd(i,el){
+  document.querySelectorAll('.ind-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
